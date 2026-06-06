@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANGAT CAFÉ — Fine Coffee & Cuisine</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--brown:#3E2723;--brown-mid:#5D3A1A;--brown-light:#8B5E3C;--brown-hover:#2C1810;
+--cream:#FFF8E7;--cream-dark:#F5EDCF;--cream-mid:#EDE0C4;
+--olive:#556B2F;--olive-light:#6B8A3A;--olive-dark:#3D4F22;
+--gold:#C9A227;--gold-light:#E8C55A;--gold-dim:#9A7A1A;
+--text:#2C1A0E;--text-mid:#5C3D2E;--text-muted:#8B6B52;--text-light:#B89880;
+--border:rgba(62,39,35,.12);--border-gold:rgba(201,162,39,.25);--border-hover:rgba(201,162,39,.5);
+--shadow:rgba(62,39,35,.12);
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--text);font-family:'Jost',sans-serif;overflow-x:hidden}
+.serif{font-family:'Playfair Display',serif}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes steamRise{0%,100%{opacity:0;transform:translateY(0) scaleX(1)}40%{opacity:.6}70%{opacity:.3;transform:translateY(-18px) scaleX(1.3)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes floatUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes navDrop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rotateSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}
+@keyframes borderGlow{0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,0)}50%{box-shadow:0 0 12px 2px rgba(201,162,39,.2)}}
+
+.anim-fadeup{animation:fadeUp .75s cubic-bezier(.4,0,.2,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.34s}.d4{animation-delay:.46s}.d5{animation-delay:.6s}.d6{animation-delay:.75s}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s}
+.reveal.vis{opacity:1;transform:none}
+.reveal-l{opacity:0;transform:translateX(-36px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s}
+.reveal-l.vis{opacity:1;transform:none}
+.reveal-r{opacity:0;transform:translateX(36px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s}
+.reveal-r.vis{opacity:1;transform:none}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 2.5rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:all .45s cubic-bezier(.4,0,.2,1);animation:navDrop .6s ease both}
+nav.sc{background:rgba(255,248,231,.97);border-bottom-color:var(--border-gold);backdrop-filter:blur(20px);box-shadow:0 2px 20px var(--shadow)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--brown);cursor:pointer;letter-spacing:.04em;transition:opacity .3s;user-select:none;display:flex;flex-direction:column;line-height:1.1}
+.nav-logo span{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dim);font-family:'Jost',sans-serif;font-weight:400}
+.nav-logo:hover{opacity:.75}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color .3s;cursor:pointer;position:relative;padding-bottom:3px}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--brown)}.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;gap:.6rem;align-items:center}
+.nav-btn{padding:.5rem 1.2rem;border:1px solid var(--border-gold);color:var(--brown);font-size:.71rem;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;background:transparent;transition:all .3s;font-family:'Jost',sans-serif;display:flex;align-items:center;gap:.5rem}
+.nav-btn:hover{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+.nav-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+.cart-badge{background:var(--gold);color:var(--brown);border-radius:50%;width:16px;height:16px;font-size:.58rem;display:flex;align-items:center;justify-content:center;font-weight:700;transition:transform .2s}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--brown);transition:all .3s}
+
+/* ── BUTTONS ── */
+.btn-brown{padding:.85rem 2.4rem;background:var(--brown);color:var(--cream);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;font-family:'Jost',sans-serif;font-weight:500;transition:all .35s;position:relative;overflow:hidden}
+.btn-brown::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%);transition:transform .5s}
+.btn-brown:hover{background:var(--brown-hover);transform:translateY(-2px);box-shadow:0 6px 20px rgba(62,39,35,.3)}
+.btn-brown:hover::after{transform:translateX(100%)}
+.btn-gold{padding:.85rem 2.4rem;background:var(--gold);color:var(--brown);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;font-family:'Jost',sans-serif;font-weight:500;transition:all .35s}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,162,39,.3)}
+.btn-outline{padding:.85rem 2.4rem;background:transparent;border:1.5px solid var(--brown);color:var(--brown);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;transition:all .35s}
+.btn-outline:hover{background:var(--brown);color:var(--cream);transform:translateY(-2px)}
+.btn-olive{padding:.85rem 2.4rem;background:var(--olive);color:var(--cream);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;font-family:'Jost',sans-serif;font-weight:500;transition:all .35s}
+.btn-olive:hover{background:var(--olive-dark);transform:translateY(-2px)}
+
+/* ── SHARED ── */
+.sec-label{font-size:.63rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:.8rem;display:block;font-weight:500}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:400;line-height:1.15;color:var(--brown)}
+.sec-title em{font-style:italic;color:var(--gold-dim)}
+.divider-leaf{display:flex;align-items:center;gap:1rem;margin:1.5rem 0}
+.divider-leaf::before,.divider-leaf::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--border-gold))}
+.divider-leaf::after{background:linear-gradient(to left,transparent,var(--border-gold))}
+.divider-leaf-icon{color:var(--gold);font-size:.7rem;letter-spacing:.15em}
+.page-hdr{padding:8.5rem 3rem 4rem;background:var(--cream-dark);text-align:center;border-bottom:1px solid var(--border)}
+.page-hdr h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6.5vw,5rem);font-weight:400;color:var(--brown);line-height:.95}
+.page-hdr h1 em{font-style:italic;color:var(--gold-dim)}
+.page-hdr p{color:var(--text-muted);max-width:480px;margin:1.2rem auto 0;font-size:.9rem;line-height:1.85}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&q=85') center/cover no-repeat;filter:brightness(.35) sepia(.3);z-index:0;animation:fadeIn 1.2s ease both}
+.hero-texture{position:absolute;inset:0;background:linear-gradient(180deg,rgba(62,39,35,.3) 0%,rgba(62,39,35,.05) 40%,rgba(62,39,35,.6) 100%);z-index:1}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse 65% 70% at 55% 50%,rgba(201,162,39,.08) 0%,transparent 70%);z-index:1}
+.hero-content{position:relative;z-index:2;text-align:center;padding:2rem;max-width:860px}
+.hero-badge{display:inline-flex;align-items:center;gap:.6rem;border:1px solid rgba(201,162,39,.4);padding:.45rem 1.2rem;margin-bottom:2rem;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,248,231,.7)}
+.hero-badge-dot{width:5px;height:5px;background:var(--gold);border-radius:50%}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,9vw,7.5rem);font-weight:400;line-height:.9;letter-spacing:-.01em;color:var(--cream);margin-bottom:1.6rem}
+.hero-title em{font-style:italic;color:var(--gold-light)}
+.hero-sub{font-size:clamp(.83rem,1.3vw,.92rem);color:rgba(255,248,231,.65);letter-spacing:.07em;max-width:420px;margin:0 auto 2.8rem;line-height:1.9;font-weight:300}
+.hero-actions{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:rgba(255,248,231,.4);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,transparent,rgba(201,162,39,.6));animation:scrollPulse 2s ease-in-out infinite}
+.steam-wrap{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.steam{width:3px;height:20px;background:rgba(255,248,231,.4);border-radius:2px;animation:steamRise 2.5s ease-in-out infinite}
+.steam:nth-child(2){animation-delay:.8s}.steam:nth-child(3){animation-delay:1.6s}
+
+/* ── STATS ── */
+.stats{background:var(--brown);padding:3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;border-top:3px solid var(--gold)}
+.stat{text-align:center;padding:1rem;transition:transform .3s}
+.stat:hover{transform:translateY(-4px)}
+.stat-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:400;color:var(--gold);line-height:1}
+.stat-label{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,248,231,.55);margin-top:.5rem}
+
+/* ── ABOUT STRIP ── */
+.about-strip{padding:7rem 3rem;background:var(--cream)}
+.about-inner{max-width:1150px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-img-wrap{position:relative}
+.about-img{width:100%;aspect-ratio:4/5;background:url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700&q=85') center/cover;transition:transform .6s}
+.about-img:hover{transform:scale(1.02)}
+.about-img-badge{position:absolute;bottom:2rem;right:-2rem;background:var(--gold);color:var(--brown);padding:1.2rem 1.5rem;text-align:center;animation:borderGlow 3s ease-in-out infinite}
+.about-img-badge strong{display:block;font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;line-height:1}
+.about-img-badge span{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;font-weight:500}
+.about-img-corner{position:absolute;top:-1.5rem;left:-1.5rem;width:60%;aspect-ratio:1;background:url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400&q=85') center/cover;border:4px solid var(--cream);z-index:1;transition:transform .6s}
+.about-img-corner:hover{transform:scale(1.04)}
+.about-content{padding-left:1rem}
+.about-content p{font-size:.9rem;color:var(--text-muted);line-height:1.9;margin-bottom:1.2rem}
+.about-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.tag{padding:.4rem 1rem;border:1px solid var(--border-gold);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);transition:all .3s}
+.tag:hover{background:var(--gold);color:var(--brown);border-color:var(--gold)}
+
+/* ── MENU ── */
+.menu-sec{padding:7rem 3rem;background:var(--cream-dark)}
+.menu-sec .inner{max-width:1200px;margin:0 auto}
+.menu-tabs{display:flex;justify-content:center;margin:2.5rem 0;border-bottom:1px solid var(--border)}
+.menu-tab{padding:.8rem 1.6rem;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);cursor:pointer;background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;font-family:'Jost',sans-serif;transition:all .3s}
+.menu-tab.active{color:var(--brown);border-bottom-color:var(--gold)}
+.menu-tab:hover:not(.active){color:var(--brown)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.menu-card{background:var(--cream);border:1px solid var(--border);overflow:hidden;transition:all .4s cubic-bezier(.4,0,.2,1)}
+.menu-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px var(--shadow);border-color:var(--border-gold)}
+.menu-card-img-wrap{overflow:hidden;position:relative}
+.menu-card-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .6s}
+.menu-card:hover .menu-card-img{transform:scale(1.07)}
+.menu-card-tag{position:absolute;top:1rem;left:1rem;background:var(--gold);color:var(--brown);padding:.3rem .8rem;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.menu-card-body{padding:1.4rem}
+.menu-card-name{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--brown);margin-bottom:.35rem}
+.menu-card-desc{font-size:.78rem;color:var(--text-muted);line-height:1.65;margin-bottom:1.1rem}
+.menu-card-footer{display:flex;align-items:center;justify-content:space-between}
+.menu-price{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold-dim);font-weight:500}
+.menu-add{padding:.4rem 1rem;background:transparent;border:1px solid var(--border-gold);color:var(--brown);font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;transition:all .3s}
+.menu-add:hover{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+
+/* ── SPECIALS ── */
+.specials{padding:7rem 3rem;background:var(--brown)}
+.specials-inner{max-width:1100px;margin:0 auto}
+.specials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.special-card{background:rgba(255,248,231,.06);border:1px solid rgba(201,162,39,.2);padding:2rem;transition:all .4s;text-align:center}
+.special-card:hover{background:rgba(201,162,39,.1);border-color:rgba(201,162,39,.4);transform:translateY(-4px)}
+.special-icon{width:56px;height:56px;border:1px solid rgba(201,162,39,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem}
+.special-icon svg{width:24px;height:24px;stroke:var(--gold-light);fill:none;stroke-width:1.4}
+.special-card h3{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--cream);margin-bottom:.6rem}
+.special-card p{font-size:.82rem;color:rgba(255,248,231,.5);line-height:1.75}
+.special-price{margin-top:1.2rem;font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold)}
+
+/* ── GALLERY ── */
+.gallery-sec{padding:6rem 3rem;background:var(--cream);overflow:hidden}
+.gallery-mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:220px 220px 220px;gap:8px;max-width:1200px;margin:3rem auto 0}
+.gal-item{overflow:hidden;position:relative;cursor:pointer}
+.gal-item:first-child{grid-column:span 2;grid-row:span 2}
+.gal-item:nth-child(4){grid-column:span 2}
+.gal-item:nth-child(8){grid-column:span 2}
+.gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.4,0,.2,1),filter .4s}
+.gal-item:hover img{transform:scale(1.1);filter:brightness(1.08) saturate(1.1)}
+.gal-item::after{content:'';position:absolute;inset:0;background:rgba(62,39,35,0);transition:background .4s}
+.gal-item:hover::after{background:rgba(62,39,35,.08)}
+
+/* ── DISHES SHOWCASE ── */
+.dishes-sec{padding:7rem 3rem;background:var(--cream-dark);overflow:hidden}
+.dishes-bento{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:340px 270px;gap:10px;max-width:1200px;margin:3rem auto 0}
+.dish-item{overflow:hidden;position:relative;cursor:pointer;border-radius:0}
+.dish-item:first-child{grid-row:span 2}
+.dish-item:nth-child(5){grid-column:span 2}
+.dish-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.4,0,.2,1),filter .5s}
+.dish-item:hover img{transform:scale(1.09);filter:brightness(1.05) saturate(1.12)}
+.dish-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(30,15,5,.88) 0%,rgba(30,15,5,.1) 55%,transparent 100%);opacity:0;transition:opacity .45s;display:flex;flex-direction:column;justify-content:flex-end;padding:1.6rem 1.4rem}
+.dish-item:hover .dish-overlay{opacity:1}
+.dish-overlay-name{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--cream);transform:translateY(10px);transition:transform .4s;font-weight:400;line-height:1.2}
+.dish-overlay-price{font-size:.73rem;color:var(--gold-light);letter-spacing:.08em;margin-top:.4rem;transform:translateY(10px);transition:transform .42s .06s}
+.dish-item:hover .dish-overlay-name,.dish-item:hover .dish-overlay-price{transform:translateY(0)}
+.dish-badge{position:absolute;top:1rem;left:1rem;background:var(--gold);color:var(--brown);padding:.28rem .8rem;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;font-family:'Jost',sans-serif;font-weight:500}
+.dishes-cta{text-align:center;margin-top:3rem}
+
+/* ── PROCESS ── */
+.process{padding:7rem 3rem;background:var(--cream-dark)}
+.process-inner{max-width:1100px;margin:0 auto}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3.5rem}
+.process-step{text-align:center;position:relative;padding:0 1rem}
+.process-step:not(:last-child)::after{content:'';position:absolute;top:28px;right:-10%;width:30%;height:1px;background:linear-gradient(to right,var(--border-gold),transparent)}
+.step-num{width:56px;height:56px;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold);transition:all .4s}
+.process-step:hover .step-num{background:var(--brown);border-color:var(--brown);color:var(--cream)}
+.process-step h4{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--brown);margin-bottom:.5rem}
+.process-step p{font-size:.8rem;color:var(--text-muted);line-height:1.7}
+
+/* ── TESTIMONIALS ── */
+.testimonials{padding:7rem 3rem;background:var(--cream)}
+.test-inner{max-width:1200px;margin:0 auto}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.test-card{background:var(--cream-dark);border:1px solid var(--border);padding:2rem;transition:all .4s;position:relative;overflow:hidden}
+.test-card::before{content:'"';position:absolute;top:-.5rem;right:1.5rem;font-family:'Playfair Display',serif;font-size:6rem;color:rgba(201,162,39,.12);line-height:1}
+.test-card:hover{border-color:var(--border-gold);transform:translateY(-4px);box-shadow:0 12px 30px var(--shadow)}
+.test-stars{display:flex;gap:2px;margin-bottom:1rem}
+.test-star{width:12px;height:12px;fill:var(--gold)}
+.test-text{font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;color:var(--text-muted);line-height:1.75;margin-bottom:1.4rem;position:relative;z-index:1}
+.test-author{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-light)}
+.test-author strong{color:var(--text-mid);font-weight:500;font-style:normal}
+
+/* ── HOURS & LOCATION ── */
+.hours-loc{display:grid;grid-template-columns:1fr 1fr}
+.hours-side{background:var(--brown);padding:5rem;border-right:2px solid rgba(201,162,39,.2)}
+.hours-title{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--cream);margin-bottom:2rem}
+.hours-row{display:flex;justify-content:space-between;padding:.9rem 0;border-bottom:1px solid rgba(255,248,231,.08);font-size:.84rem;transition:padding-left .3s;cursor:default}
+.hours-row:hover{padding-left:.5rem}
+.hours-row .hday{color:rgba(255,248,231,.55)}
+.hours-row .htime{color:var(--cream)}
+.hours-row.today .hday,.hours-row.today .htime{color:var(--gold-light)}
+.loc-side{background:var(--cream-dark);padding:5rem;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.loc-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=900&q=80') center/cover;opacity:.12}
+.loc-inner{position:relative;z-index:1;text-align:center;max-width:340px}
+.loc-icon{width:52px;height:52px;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;animation:borderGlow 3s ease-in-out infinite}
+.loc-icon svg{width:22px;height:22px;stroke:var(--gold-dim);fill:none;stroke-width:1.5}
+.loc-addr{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--brown);line-height:1.7}
+.loc-link{display:inline-block;margin-top:1.5rem;padding:.7rem 1.8rem;border:1.5px solid var(--border-gold);color:var(--brown);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:all .35s;font-family:'Jost',sans-serif}
+.loc-link:hover{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+
+/* ── BOOKING ── */
+.booking{padding:7rem 3rem;background:var(--cream)}
+.booking-inner{max-width:760px;margin:0 auto;text-align:center}
+.booking-card{background:var(--cream-dark);border:1px solid var(--border);padding:3rem 3.5rem;margin-top:3rem;text-align:left}
+.bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.fg{display:flex;flex-direction:column;gap:.45rem}
+.fg.full{grid-column:span 2}
+.fg label{font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted)}
+.fg input,.fg select,.fg textarea{background:var(--cream);border:1.5px solid var(--border);color:var(--text);padding:.85rem 1.1rem;font-family:'Jost',sans-serif;font-size:.88rem;outline:none;transition:border-color .3s,background .3s;-webkit-appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);background:#fff}
+.fg select option{background:var(--cream)}
+.fg textarea{resize:none;height:90px}
+.bk-submit{grid-column:span 2;text-align:center;margin-top:.5rem}
+
+/* ── NEWSLETTER ── */
+.newsletter{padding:5rem 3rem;background:var(--olive);border-top:3px solid var(--olive-dark)}
+.nl-inner{max-width:700px;margin:0 auto;text-align:center}
+.nl-inner h2{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--cream);margin-bottom:.8rem}
+.nl-inner p{font-size:.88rem;color:rgba(255,248,231,.65);margin-bottom:2rem;line-height:1.7}
+.nl-form{display:flex;max-width:480px;margin:0 auto}
+.nl-input{flex:1;background:rgba(255,248,231,.12);border:1.5px solid rgba(255,248,231,.25);border-right:none;color:var(--cream);padding:.85rem 1.2rem;font-size:.85rem;outline:none;font-family:'Jost',sans-serif;transition:border-color .3s;::placeholder{color:rgba(255,248,231,.4)}}
+.nl-input:focus{border-color:var(--gold)}
+.nl-btn{background:var(--gold);border:none;color:var(--brown);padding:.85rem 1.5rem;font-size:.75rem;cursor:pointer;font-family:'Jost',sans-serif;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:background .3s;white-space:nowrap}
+.nl-btn:hover{background:var(--gold-light)}
+
+/* ── CART ── */
+.cart-sidebar{position:fixed;top:0;right:-420px;width:400px;height:100vh;background:var(--cream);border-left:2px solid var(--border-gold);z-index:200;display:flex;flex-direction:column;transition:right .45s cubic-bezier(.4,0,.2,1)}
+.cart-sidebar.open{right:0;box-shadow:-8px 0 40px var(--shadow)}
+.cart-hdr{padding:1.5rem 2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.cart-hdr-title{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown)}
+.cart-close{background:none;border:none;color:var(--text-muted);font-size:1.3rem;cursor:pointer;transition:color .3s,transform .3s}
+.cart-close:hover{color:var(--brown);transform:rotate(90deg)}
+.cart-body{flex:1;overflow-y:auto;padding:1.5rem 2rem}
+.cart-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+.cart-item-name{font-size:.88rem;color:var(--brown);margin-bottom:.2rem;font-family:'Playfair Display',serif}
+.cart-item-price{font-size:.78rem;color:var(--gold-dim)}
+.cart-item-qty{display:flex;align-items:center;gap:.5rem;margin-top:.5rem}
+.qty-btn{background:var(--cream-dark);border:1px solid var(--border);color:var(--brown);width:26px;height:26px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.qty-btn:hover{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+.qty-num{font-size:.84rem;min-width:20px;text-align:center;color:var(--text)}
+.cart-footer{padding:1.5rem 2rem;border-top:1px solid var(--border);background:var(--cream-dark)}
+.cart-total{display:flex;justify-content:space-between;margin-bottom:1.5rem}
+.cart-total-lbl{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+.cart-total-val{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown)}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--text-muted);font-size:.87rem;font-style:italic}
+
+/* ── CHATBOT ── */
+.chatbot{position:fixed;bottom:2rem;right:2rem;z-index:150}
+.chat-btn{width:54px;height:54px;background:var(--brown);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .35s;box-shadow:0 4px 18px rgba(62,39,35,.35);animation:borderGlow 4s ease-in-out infinite}
+.chat-btn:hover{background:var(--brown-hover);transform:scale(1.08)}
+.chat-btn svg{width:22px;height:22px;stroke:var(--cream);fill:none;stroke-width:1.8}
+.chat-win{position:absolute;bottom:4.8rem;right:0;width:320px;background:var(--cream);border:1.5px solid var(--border-gold);display:none;box-shadow:0 12px 40px var(--shadow)}
+.chat-win.open{display:flex;flex-direction:column;animation:scaleIn .25s ease both}
+.chat-win-hdr{padding:.9rem 1.2rem;background:var(--brown);display:flex;align-items:center;gap:.7rem}
+.chat-dot{width:8px;height:8px;background:#6BCB77;border-radius:50%}
+.chat-win-title{font-size:.78rem;letter-spacing:.06em;color:var(--cream)}
+.chat-msgs{height:230px;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.8rem;background:var(--cream)}
+.chat-msg{max-width:82%;padding:.65rem .95rem;font-size:.79rem;line-height:1.55;animation:fadeUp .3s ease both}
+.chat-msg.bot{background:var(--cream-dark);color:var(--text-muted);align-self:flex-start;border-radius:0 8px 8px 8px;border:1px solid var(--border)}
+.chat-msg.user{background:var(--brown);color:var(--cream);align-self:flex-end;border-radius:8px 0 8px 8px}
+.chat-input-row{padding:.8rem 1rem;border-top:1px solid var(--border);display:flex;gap:.5rem;background:var(--cream-dark)}
+.chat-input{flex:1;background:var(--cream);border:1px solid var(--border);color:var(--text);padding:.5rem .8rem;font-size:.78rem;outline:none;font-family:'Jost',sans-serif;transition:border-color .3s}
+.chat-input:focus{border-color:var(--gold)}
+.chat-send{background:var(--brown);border:none;color:var(--cream);padding:.5rem .9rem;cursor:pointer;font-size:.84rem;transition:background .3s}
+.chat-send:hover{background:var(--brown-hover)}
+
+/* ── FOOTER ── */
+footer{background:var(--brown);border-top:3px solid var(--gold-dim);padding:5rem 3rem 2rem}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:4rem}
+.footer-brand-logo{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold);margin-bottom:1rem;display:block;letter-spacing:.04em}
+.footer-desc{font-size:.83rem;color:rgba(255,248,231,.5);line-height:1.85}
+.footer-social{display:flex;gap:.7rem;margin-top:1.5rem}
+.soc-link{width:36px;height:36px;border:1px solid rgba(255,248,231,.15);display:flex;align-items:center;justify-content:center;color:rgba(255,248,231,.4);text-decoration:none;font-size:.74rem;transition:all .35s;font-family:'Jost',sans-serif}
+.soc-link:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+.footer-col h4{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.footer-col ul a{font-size:.82rem;color:rgba(255,248,231,.45);text-decoration:none;transition:color .3s,padding-left .3s;cursor:pointer}
+.footer-col ul a:hover{color:var(--cream);padding-left:4px}
+.footer-bottom{border-top:1px solid rgba(255,248,231,.1);padding-top:2rem;display:flex;justify-content:space-between;font-size:.72rem;color:rgba(255,248,231,.3);flex-wrap:wrap;gap:.5rem}
+.footer-bottom a{color:rgba(255,248,231,.3);text-decoration:none;cursor:pointer;transition:color .3s}
+.footer-bottom a:hover{color:var(--gold)}
+
+/* ── PAGES ── */
+.page{display:none}.page.active{display:block}
+
+/* ── CONTACT ── */
+.contact-cards{max-width:900px;margin:3rem auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.contact-card{background:var(--cream-dark);border:1px solid var(--border);padding:2rem;text-align:center;transition:all .4s}
+.contact-card:hover{border-color:var(--border-gold);transform:translateY(-4px);box-shadow:0 10px 28px var(--shadow)}
+.contact-card-icon{width:48px;height:48px;border:1.5px solid var(--border-gold);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem}
+.contact-card-icon svg{width:20px;height:20px;stroke:var(--gold-dim);fill:none;stroke-width:1.5}
+.contact-card h4{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--brown);margin-bottom:.5rem}
+.contact-card p,.contact-card a{font-size:.82rem;color:var(--text-muted);line-height:1.7;text-decoration:none;display:block}
+.contact-card a:hover{color:var(--brown)}
+.contact-form-grid{max-width:1100px;margin:0 auto;padding:5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.contact-form-box{background:var(--cream-dark);border:1px solid var(--border);padding:2.5rem}
+
+/* ── ABOUT PAGE ── */
+.about-story{max-width:1050px;margin:0 auto;padding:6rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.about-full-img{width:100%;aspect-ratio:1;background:url('https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=700&q=85') center/cover;transition:transform .6s}
+.about-full-img:hover{transform:scale(1.02)}
+.values-grid{max-width:1100px;margin:0 auto;padding:5rem 3rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.val-card{background:var(--cream-dark);border:1px solid var(--border);padding:2rem;transition:all .4s}
+.val-card:hover{border-color:var(--border-gold);transform:translateY(-4px)}
+.val-icon{width:44px;height:44px;border:1.5px solid var(--border-gold);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+.val-icon svg{width:20px;height:20px;stroke:var(--gold-dim);fill:none;stroke-width:1.5}
+.val-card h4{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--brown);margin-bottom:.6rem}
+.val-card p{font-size:.82rem;color:var(--text-muted);line-height:1.75}
+.team-section{padding:5rem 3rem;background:var(--brown)}
+.team-grid{max-width:1000px;margin:3rem auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.team-card{text-align:center;transition:transform .4s}
+.team-card:hover{transform:translateY(-5px)}
+.team-img{width:100%;aspect-ratio:1;background-size:cover;background-position:top center;margin-bottom:1.2rem;filter:sepia(.15);overflow:hidden}
+.team-name{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--cream)}
+.team-role{font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(201,162,39,.7);margin-top:.3rem}
+
+/* ── MENU PAGE ── */
+.menu-page-sec{padding:3rem;background:var(--cream)}
+.menu-page-inner{max-width:1100px;margin:0 auto}
+
+/* ── PRIVACY ── */
+.privacy-wrap{max-width:800px;margin:0 auto;padding:5rem 3rem}
+.privacy-toc{background:var(--cream-dark);border:1.5px solid var(--border-gold);padding:2rem 2.5rem;margin-bottom:3rem}
+.privacy-toc h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold-dim);margin-bottom:1rem}
+.privacy-toc ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.privacy-toc ul a{font-size:.83rem;color:var(--text-muted);text-decoration:none;transition:color .3s;display:flex;align-items:center;gap:.5rem}
+.privacy-toc ul a:hover{color:var(--brown)}
+.privacy-toc ul a::before{content:'';display:block;width:18px;height:1px;background:var(--gold-dim)}
+.privacy-section{margin-bottom:3rem;padding-bottom:3rem;border-bottom:1px solid var(--border)}
+.privacy-section:last-child{border-bottom:none}
+.privacy-section h2{font-family:'Playfair Display',serif;font-size:1.55rem;color:var(--brown);font-weight:400;margin-bottom:1.2rem}
+.privacy-section p{font-size:.88rem;color:var(--text-muted);line-height:1.9;margin-bottom:1rem}
+.privacy-section ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem}
+.privacy-section ul li{font-size:.86rem;color:var(--text-muted);line-height:1.8;padding-left:1rem;position:relative}
+.privacy-section ul li::before{content:'';position:absolute;left:0;top:.65em;width:4px;height:4px;background:var(--gold);border-radius:50%}
+
+/* ── ORDER PAGE ── */
+.order-wrap{padding:5rem 3rem;background:var(--cream);min-height:100vh}
+.order-layout{display:grid;grid-template-columns:2fr 1fr;gap:3rem;max-width:1200px;margin:0 auto}
+.search-bar{width:100%;background:var(--cream-dark);border:1.5px solid var(--border);color:var(--text);padding:.95rem 1.4rem;font-size:.88rem;outline:none;font-family:'Jost',sans-serif;margin-bottom:2rem;transition:border-color .3s}
+.search-bar:focus{border-color:var(--gold)}
+.order-items{display:flex;flex-direction:column;gap:1rem}
+.order-item{background:var(--cream-dark);border:1.5px solid var(--border);padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1.5rem;transition:all .35s}
+.order-item:hover{border-color:var(--border-gold);transform:translateX(4px)}
+.order-item-img{width:78px;height:78px;object-fit:cover;flex-shrink:0;transition:transform .4s}
+.order-item:hover .order-item-img{transform:scale(1.06)}
+.order-item-name{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--brown);margin-bottom:.25rem}
+.order-item-desc{font-size:.76rem;color:var(--text-muted);line-height:1.5}
+.order-item-price{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold-dim);flex-shrink:0}
+.order-sum{background:var(--cream-dark);border:1.5px solid var(--border);padding:2rem;position:sticky;top:6rem}
+
+/* ── MOBILE ── */
+.mob-menu{display:none;position:fixed;inset:0;background:rgba(255,248,231,.98);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:2rem;backdrop-filter:blur(16px)}
+
+@media(max-width:960px){
+nav{padding:1rem 1.5rem}
+.nav-links,.nav-right{display:none}
+.hamburger{display:flex}
+.stats{grid-template-columns:repeat(2,1fr)}
+.about-inner,.contact-form-grid,.about-story{grid-template-columns:1fr;gap:3rem}
+.about-content,.about-text-side{padding-left:0!important}
+.about-img-corner{display:none}
+.menu-grid{grid-template-columns:1fr 1fr}
+.specials-grid,.process-steps,.test-grid{grid-template-columns:1fr 1fr}
+.hours-loc{grid-template-columns:1fr}
+.bk-grid{grid-template-columns:1fr}
+.fg.full,.bk-submit{grid-column:span 1}
+.footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+.gallery-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+.gal-item:first-child{grid-column:span 2}.gal-item:nth-child(4){grid-column:span 1}.gal-item:nth-child(8){grid-column:span 2}
+.dishes-bento{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+.dish-item:first-child{grid-row:auto}.dish-item:nth-child(5){grid-column:span 2}
+.team-grid{grid-template-columns:1fr 1fr}
+.contact-cards{grid-template-columns:1fr}
+.values-grid{grid-template-columns:1fr 1fr}
+.order-layout{grid-template-columns:1fr}
+section,.about-strip,.menu-sec,.gallery-sec,.dishes-sec,.process,.testimonials,.booking,.specials,.team-section,.order-wrap{padding-left:1.5rem!important;padding-right:1.5rem!important}
+.hours-side{padding:3.5rem 1.5rem}
+.loc-side{padding:3.5rem 1.5rem;min-height:340px}
+footer{padding:4rem 1.5rem 2rem}
+}
+@media(max-width:600px){
+.menu-grid,.specials-grid,.process-steps,.test-grid,.values-grid,.contact-cards,.team-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr 1fr}
+.hero-title{font-size:3.5rem}
+.cart-sidebar{width:100%}
+.chat-win{width:280px;right:0}
+.gallery-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+.gal-item:first-child{grid-column:span 2}.gal-item:nth-child(4),.gal-item:nth-child(8){grid-column:span 2}
+.dishes-bento{grid-template-columns:1fr;grid-template-rows:auto}
+.dish-item:nth-child(5){grid-column:span 1}
+.contact-form-grid{padding:3rem 1.5rem}
+.process-step::after{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo" onclick="gp('home')">SANGAT<span>Café & Fine Cuisine</span></div>
+  <ul class="nav-links">
+    <li><a onclick="gp('home')">Home</a></li>
+    <li><a onclick="gp('menu')">Menu</a></li>
+    <li><a onclick="gp('about')">About</a></li>
+    <li><a onclick="gp('contact')">Contact</a></li>
+    <li><a onclick="gp('reservation')">Reservations</a></li>
+    <li><a onclick="gp('order')">Order</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="toggleCart()">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Cart <span class="cart-badge" id="cBadge">0</span>
+    </button>
+  </div>
+  <button class="hamburger" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <button onclick="toggleMob()" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:var(--brown);font-size:1.6rem;cursor:pointer">&#x2715;</button>
+  <a onclick="gp('home');toggleMob()" style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--brown);text-decoration:none;cursor:pointer">Home</a>
+  <a onclick="gp('menu');toggleMob()" style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--brown);text-decoration:none;cursor:pointer">Menu</a>
+  <a onclick="gp('about');toggleMob()" style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--brown);text-decoration:none;cursor:pointer">About</a>
+  <a onclick="gp('contact');toggleMob()" style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--brown);text-decoration:none;cursor:pointer">Contact</a>
+  <a onclick="gp('reservation');toggleMob()" style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--brown);text-decoration:none;cursor:pointer">Reservations</a>
+  <a onclick="gp('order');toggleMob()" style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--brown);text-decoration:none;cursor:pointer">Order</a>
+  <a onclick="gp('privacy');toggleMob()" style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--text-muted);text-decoration:none;cursor:pointer">Privacy Policy</a>
+</div>
+
+<!-- CART -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-hdr"><span class="cart-hdr-title">Your Order</span><button class="cart-close" onclick="toggleCart()">&#x2715;</button></div>
+  <div class="cart-body" id="cartBody"><div class="cart-empty">Your cart is empty.<br>Add something delicious.</div></div>
+  <div class="cart-footer" id="cartFoot" style="display:none">
+    <div class="cart-total"><span class="cart-total-lbl">Total</span><span class="cart-total-val" id="cartTotalVal">PKR 0</span></div>
+    <button class="btn-brown" style="width:100%" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+</div>
+<div id="cartOv" style="display:none;position:fixed;inset:0;background:rgba(62,39,35,.45);z-index:199" onclick="toggleCart()"></div>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-texture"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge anim-fadeup d1"><div class="hero-badge-dot"></div>Est. 2018 &nbsp;&middot;&nbsp; Karachi's Finest Café<div class="hero-badge-dot"></div></div>
+      <h1 class="hero-title anim-fadeup d2">Every Sip,<br>a <em>Story</em></h1>
+      <p class="hero-sub anim-fadeup d3">Artisan coffee, seasonal cuisine, and a warm corner of the world — crafted with love in the heart of the city.</p>
+      <div class="hero-actions anim-fadeup d4">
+        <button class="btn-gold" onclick="gp('menu')">Explore Our Menu</button>
+        <button class="btn-outline" style="border-color:rgba(255,248,231,.4);color:var(--cream)" onclick="gp('reservation')">Book a Table</button>
+      </div>
+    </div>
+    <div class="hero-scroll anim-fadeup d6"><span>Scroll</span><div class="scroll-line"></div></div>
+  </section>
+
+  <div class="stats">
+    <div class="stat reveal"><div class="stat-num serif">7+</div><div class="stat-label">Years of Warmth</div></div>
+    <div class="stat reveal" style="transition-delay:.1s"><div class="stat-num serif">42</div><div class="stat-label">Signature Drinks</div></div>
+    <div class="stat reveal" style="transition-delay:.2s"><div class="stat-num serif">18K</div><div class="stat-label">Happy Guests</div></div>
+    <div class="stat reveal" style="transition-delay:.3s"><div class="stat-num serif">100%</div><div class="stat-label">Arabica Beans</div></div>
+  </div>
+
+  <section class="about-strip">
+    <div class="about-inner">
+      <div class="about-img-wrap reveal-l">
+        <div class="about-img-corner"></div>
+        <div class="about-img"></div>
+        <div class="about-img-badge"><strong>7+</strong><span>Years</span></div>
+      </div>
+      <div class="about-content reveal-r">
+        <span class="sec-label">Our Story</span>
+        <h2 class="sec-title">A Café Born from<br><em>Pure Passion</em></h2>
+        <div class="divider-leaf"><div class="divider-leaf-icon">&#10022;</div></div>
+        <p>Sangat Café began with a single pour-over and a dream. We believe the best conversations happen over a perfect cup — crafted slowly, served with care, shared with warmth.</p>
+        <p>Every bean is ethically sourced, every dish is seasonal, and every corner of our café is designed to make you feel at home. This is not just coffee. This is ritual.</p>
+        <div class="about-tags">
+          <div class="tag">Single Origin</div>
+          <div class="tag">Seasonal Menu</div>
+          <div class="tag">Artisan Bakes</div>
+          <div class="tag">Slow Coffee</div>
+          <div class="tag">Ethical Sourcing</div>
+        </div>
+        <button class="btn-brown" style="margin-top:2rem" onclick="gp('about')">Our Full Story</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-sec">
+    <div class="inner">
+      <span class="sec-label reveal" style="text-align:center;display:block">From Our Kitchen</span>
+      <h2 class="sec-title reveal" style="text-align:center">Today's <em>Favourites</em></h2>
+      <div class="divider-leaf reveal"><div class="divider-leaf-icon">&#9749;</div></div>
+      <div class="menu-tabs" id="homeTabs">
+        <button class="menu-tab active" onclick="fm('featured',this)">Featured</button>
+        <button class="menu-tab" onclick="fm('coffee',this)">Coffee</button>
+        <button class="menu-tab" onclick="fm('food',this)">Food</button>
+        <button class="menu-tab" onclick="fm('desserts',this)">Desserts</button>
+        <button class="menu-tab" onclick="fm('drinks',this)">Drinks</button>
+      </div>
+      <div class="menu-grid" id="homeGrid"></div>
+      <div style="text-align:center;margin-top:3rem" class="reveal">
+        <button class="btn-outline" onclick="gp('menu')">View Full Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="specials">
+    <div class="specials-inner">
+      <div style="text-align:center" class="reveal">
+        <span class="sec-label" style="color:rgba(201,162,39,.65)">Why Sangat</span>
+        <h2 class="sec-title" style="color:var(--cream)">The <em>Sangat</em> Difference</h2>
+      </div>
+      <div class="specials-grid">
+        <div class="special-card reveal">
+          <div class="special-icon"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg></div>
+          <h3>Artisan Coffee</h3>
+          <p>Hand-selected single-origin beans, roasted in small batches and brewed to precision by our certified baristas.</p>
+          <div class="special-price">From PKR 450</div>
+        </div>
+        <div class="special-card reveal" style="transition-delay:.15s">
+          <div class="special-icon"><svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div>
+          <h3>Fresh Daily Bakes</h3>
+          <p>Our pastry kitchen starts before dawn. Every croissant, scone, and tart is baked fresh and available until sold out.</p>
+          <div class="special-price">From PKR 320</div>
+        </div>
+        <div class="special-card reveal" style="transition-delay:.3s">
+          <div class="special-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Seasonal Kitchen</h3>
+          <p>Our menu changes with the season, celebrating local produce and traditional flavours elevated through modern technique.</p>
+          <div class="special-price">From PKR 680</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-sec">
+    <div style="max-width:1200px;margin:0 auto" class="reveal">
+      <span class="sec-label">Gallery</span>
+      <h2 class="sec-title">A Glimpse of <em>Sangat</em></h2>
+    </div>
+    <div class="gallery-mosaic">
+      <div class="gal-item reveal"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80" alt="Café interior" loading="lazy"></div>
+      <div class="gal-item reveal" style="transition-delay:.1s"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80" alt="Coffee" loading="lazy"></div>
+      <div class="gal-item reveal" style="transition-delay:.15s"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=500&q=80" alt="Latte art" loading="lazy"></div>
+      <div class="gal-item reveal" style="transition-delay:.2s"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=80" alt="Pastries" loading="lazy"></div>
+      <div class="gal-item reveal" style="transition-delay:.1s"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80" alt="Pour over" loading="lazy"></div>
+      <div class="gal-item reveal" style="transition-delay:.2s"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&q=80" alt="Pancakes" loading="lazy"></div>
+      <div class="gal-item reveal" style="transition-delay:.25s"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80" alt="Gourmet Burger" loading="lazy"></div>
+      <div class="gal-item reveal" style="transition-delay:.3s"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Table spread" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="dishes-sec">
+    <div style="max-width:1200px;margin:0 auto" class="reveal">
+      <span class="sec-label">Culinary Art</span>
+      <h2 class="sec-title">Our <em>Signature Dishes</em></h2>
+      <p style="color:var(--text-muted);max-width:520px;margin:.8rem 0 0;font-size:.89rem;line-height:1.9">Every plate is crafted from seasonal ingredients and finished with an artisan's care — a feast for the eyes before it reaches your palate.</p>
+    </div>
+    <div class="dishes-bento">
+      <div class="dish-item reveal">
+        <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=700&q=85" alt="Creamy Truffle Fettuccine" loading="lazy">
+        <div class="dish-badge">Chef's Pick</div>
+        <div class="dish-overlay">
+          <div class="dish-overlay-name">Creamy Truffle Fettuccine</div>
+          <div class="dish-overlay-price">PKR 1,350</div>
+        </div>
+      </div>
+      <div class="dish-item reveal" style="transition-delay:.08s">
+        <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=600&q=85" alt="French Toast" loading="lazy">
+        <div class="dish-overlay">
+          <div class="dish-overlay-name">Brioche French Toast</div>
+          <div class="dish-overlay-price">PKR 680</div>
+        </div>
+      </div>
+      <div class="dish-item reveal" style="transition-delay:.16s">
+        <img src="https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=600&q=85" alt="Belgian Waffle" loading="lazy">
+        <div class="dish-badge">Must Try</div>
+        <div class="dish-overlay">
+          <div class="dish-overlay-name">Belgian Waffle</div>
+          <div class="dish-overlay-price">PKR 750</div>
+        </div>
+      </div>
+      <div class="dish-item reveal" style="transition-delay:.24s">
+        <img src="https://images.unsplash.com/photo-1546793665-c74683f339c1?w=600&q=85" alt="Garden Grain Bowl" loading="lazy">
+        <div class="dish-badge">Vegan</div>
+        <div class="dish-overlay">
+          <div class="dish-overlay-name">Garden Grain Bowl</div>
+          <div class="dish-overlay-price">PKR 780</div>
+        </div>
+      </div>
+      <div class="dish-item reveal" style="transition-delay:.32s">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=85" alt="Signature Burger" loading="lazy">
+        <div class="dish-badge">New</div>
+        <div class="dish-overlay">
+          <div class="dish-overlay-name">Wagyu Signature Burger</div>
+          <div class="dish-overlay-price">PKR 1,200</div>
+        </div>
+      </div>
+    </div>
+    <div class="dishes-cta reveal">
+      <button class="btn-brown" onclick="gp('menu')">Explore Full Menu</button>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="process-inner">
+      <div style="text-align:center" class="reveal">
+        <span class="sec-label">Craft</span>
+        <h2 class="sec-title">From Bean to <em>Cup</em></h2>
+      </div>
+      <div class="process-steps">
+        <div class="process-step reveal"><div class="step-num">01</div><h4>Sourcing</h4><p>We partner directly with family farms in Ethiopia, Colombia, and Sumatra for ethically grown Arabica.</p></div>
+        <div class="process-step reveal" style="transition-delay:.1s"><div class="step-num">02</div><h4>Roasting</h4><p>Small-batch roasting at our facility unlocks each bean's unique flavour profile at peak freshness.</p></div>
+        <div class="process-step reveal" style="transition-delay:.2s"><div class="step-num">03</div><h4>Brewing</h4><p>Our baristas dial in each brew daily — adjusting grind, temperature, and time for the perfect extraction.</p></div>
+        <div class="process-step reveal" style="transition-delay:.3s"><div class="step-num">04</div><h4>Serving</h4><p>Poured with care, delivered with warmth. Every cup leaves our bar ready to be a moment worth remembering.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="test-inner">
+      <span class="sec-label reveal">Guest Words</span>
+      <h2 class="sec-title reveal">What Our <em>Guests</em> Say</h2>
+      <div class="test-grid">
+        <div class="test-card reveal">
+          <div class="test-stars">
+            <svg class="test-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="test-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="test-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="test-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="test-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="test-text">"The flat white here is genuinely the best I've had in Karachi. The atmosphere is warm and the staff remember your name. It's become my second home."</p>
+          <div class="test-author"><strong>Ayesha Farooq</strong> &mdash; Regular Guest</div>
+        </div>
+        <div class="test-card reveal" style="transition-delay:.15s">
+          <div class="test-stars">
+            <svg class="test-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="test-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="test-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="test-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="test-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="test-text">"Their seasonal avocado toast is a work of art. Every weekend brunch here is a ritual I protect fiercely. The slow-drip Ethiopian blend is extraordinary."</p>
+          <div class="test-author"><strong>Omar Siddiqui</strong> &mdash; Food Blogger</div>
+        </div>
+        <div class="test-card reveal" style="transition-delay:.3s">
+          <div class="test-stars">
+            <svg class="test-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="test-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="test-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="test-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="test-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="test-text">"I brought clients here for a working brunch and they were genuinely impressed. The private nook, the quiet jazz, the matcha latte — it closed the deal for us."</p>
+          <div class="test-author"><strong>Hina Baig</strong> &mdash; Business Owner</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hours-loc">
+    <div class="hours-side reveal-l">
+      <div class="sec-label" style="color:rgba(201,162,39,.65)">Visit Us</div>
+      <div class="hours-title">Opening <em style="font-style:italic;color:var(--gold-light)">Hours</em></div>
+      <div>
+        <div class="hours-row"><span class="hday">Monday</span><span class="htime">Closed</span></div>
+        <div class="hours-row"><span class="hday">Tuesday &ndash; Wednesday</span><span class="htime">8am &ndash; 10pm</span></div>
+        <div class="hours-row today"><span class="hday">Thursday &ndash; Friday &nbsp;&#10022;</span><span class="htime">8am &ndash; Midnight</span></div>
+        <div class="hours-row"><span class="hday">Saturday</span><span class="htime">9am &ndash; Midnight</span></div>
+        <div class="hours-row"><span class="hday">Sunday</span><span class="htime">9am &ndash; 10pm</span></div>
+      </div>
+      <button class="btn-gold" style="margin-top:2.5rem" onclick="gp('reservation')">Book a Table</button>
+    </div>
+    <div class="loc-side reveal-r" style="padding:0;position:relative">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d57992.51765975705!2d67.1521!3d24.8938!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e1a2b2b2b2b%3A0x0!2sMalir%2C+Karachi%2C+Pakistan!5e0!3m2!1sen!2s!4v1680000000000!5m2!1sen!2s"
+        width="100%" height="100%" style="border:0;display:block;min-height:420px" allowfullscreen loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <a href="https://maps.google.com/maps?q=Malir,+Karachi,+Pakistan" target="_blank"
+         style="position:absolute;bottom:1.2rem;right:1.2rem;background:var(--brown);color:var(--cream);padding:.5rem 1.1rem;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;font-family:'Jost',sans-serif">
+        Get Directions &rarr;
+      </a>
+    </div>
+  </div>
+
+  <section class="newsletter">
+    <div class="nl-inner reveal">
+      <h2>Stay in the <em style="font-style:italic">Loop</em></h2>
+      <p>Seasonal specials, new menu launches, live music evenings, and exclusive offers — straight to your inbox.</p>
+      <div class="nl-form">
+        <input class="nl-input" type="email" placeholder="your@email.com">
+        <button class="nl-btn">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <span class="footer-brand-logo">SANGAT</span>
+          <p class="footer-desc">Artisan coffee, seasonal cuisine, and a corner of warmth in every cup. Karachi's cozy home since 2018.</p>
+          <div class="footer-social"><a href="#" class="soc-link">ig</a><a href="#" class="soc-link">fb</a><a href="#" class="soc-link">tw</a><a href="#" class="soc-link">yt</a></div>
+        </div>
+        <div class="footer-col"><h4>Explore</h4><ul>
+          <li><a onclick="gp('home')">Home</a></li>
+          <li><a onclick="gp('menu')">Menu</a></li>
+          <li><a onclick="gp('about')">About</a></li>
+          <li><a onclick="gp('contact')">Contact</a></li>
+          <li><a onclick="gp('reservation')">Reservations</a></li>
+          <li><a onclick="gp('order')">Order Online</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Experience</h4><ul>
+          <li><a href="#">Private Events</a></li>
+          <li><a href="#">Coffee Workshops</a></li>
+          <li><a href="#">Catering</a></li>
+          <li><a href="#">Gift Cards</a></li>
+          <li><a href="#">Corporate Packages</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Newsletter</h4>
+          <p style="font-size:.82rem;color:rgba(255,248,231,.4);margin-bottom:1rem;line-height:1.75">Weekly specials and seasonal menus in your inbox.</p>
+          <div class="nl-form" style="margin:0"><input class="nl-input" type="email" placeholder="your@email.com"><button class="nl-btn">Go</button></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Sangat Café. All rights reserved.</span>
+        <span><a onclick="gp('privacy')">Privacy Policy</a> &nbsp;&middot;&nbsp; <a onclick="gp('contact')">Contact</a> &nbsp;&middot;&nbsp; Accessibility</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════ MENU ═══════════════ -->
+<div class="page" id="page-menu">
+  <div class="page-hdr">
+    <span class="sec-label anim-fadeup d1">From Our Kitchen &amp; Bar</span>
+    <h1 class="anim-fadeup d2">Our <em>Menu</em></h1>
+    <p class="anim-fadeup d3">Crafted with seasonal ingredients, brewed with precision, served with genuine warmth.</p>
+  </div>
+  <div class="menu-page-sec">
+    <div class="menu-page-inner">
+      <input class="search-bar anim-fadeup d2" type="text" placeholder="Search our menu..." id="menuSearch" oninput="fmSearch()">
+      <div class="menu-tabs" id="menuPageTabs">
+        <button class="menu-tab active" onclick="fmp('all',this)">All</button>
+        <button class="menu-tab" onclick="fmp('coffee',this)">Coffee</button>
+        <button class="menu-tab" onclick="fmp('food',this)">Food</button>
+        <button class="menu-tab" onclick="fmp('desserts',this)">Desserts</button>
+        <button class="menu-tab" onclick="fmp('drinks',this)">Drinks</button>
+      </div>
+      <div class="menu-grid" id="fullMenuGrid" style="margin-top:2rem"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<div class="page" id="page-about">
+  <div class="page-hdr">
+    <span class="sec-label anim-fadeup d1">Our Story</span>
+    <h1 class="anim-fadeup d2">The Heart of <em>Sangat</em></h1>
+    <p class="anim-fadeup d3">A café born from the belief that great coffee and great community belong together.</p>
+  </div>
+  <div class="about-story">
+    <div class="reveal-l">
+      <span class="sec-label">Founded 2018</span>
+      <h2 class="sec-title" style="font-size:2rem;margin-bottom:1.5rem">A Place to <em>Belong</em></h2>
+      <p style="font-size:.9rem;color:var(--text-muted);line-height:1.9;margin-bottom:1.3rem">Sangat — the word means "gathering" in Urdu. We named our café after the thing we believe in most: people coming together over something warm and honest.</p>
+      <p style="font-size:.9rem;color:var(--text-muted);line-height:1.9;margin-bottom:1.3rem">We started with a humble espresso machine, a rented corner in Zamzama, and a determination to do coffee properly. Seven years later, we have the same machine, the same corner, and an ever-growing family of guests who call us home.</p>
+      <p style="font-size:.9rem;color:var(--text-muted);line-height:1.9">Every bean is traceable. Every dish is made fresh. Every guest is greeted by name. That is the Sangat promise — and it is the same on day one as it is today.</p>
+    </div>
+    <div class="about-full-img reveal-r"></div>
+  </div>
+  <div style="background:var(--cream-dark);padding:5rem 3rem;border-top:1px solid var(--border)">
+    <div style="max-width:1100px;margin:0 auto"><span class="sec-label reveal">What We Believe</span><h2 class="sec-title reveal">Our <em>Values</em></h2></div>
+    <div class="values-grid">
+      <div class="val-card reveal"><div class="val-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h4>Traceability</h4><p>We know every farm our beans come from. We visit when we can, and we pay fair prices — always above market rate.</p></div>
+      <div class="val-card reveal" style="transition-delay:.15s"><div class="val-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><h4>Craft</h4><p>Barista certification, seasonal training, and daily calibration rituals mean no two cups are identical — only consistently excellent.</p></div>
+      <div class="val-card reveal" style="transition-delay:.3s"><div class="val-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><h4>Community</h4><p>We host open-mic nights, photography exhibitions, and reading circles. We believe a café is more than food — it is a neighbourhood anchor.</p></div>
+    </div>
+  </div>
+  <div class="team-section">
+    <div style="max-width:1000px;margin:0 auto;text-align:center" class="reveal"><span class="sec-label" style="color:rgba(201,162,39,.65)">The Team</span><h2 class="sec-title" style="color:var(--cream)">The People Behind <em>Every Cup</em></h2></div>
+    <div class="team-grid">
+      <div class="team-card reveal"><div class="team-img" style="background-image:url('https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&q=80')"></div><div class="team-name">Asma Javed</div><div class="team-role">Head Barista &amp; Founder</div></div>
+      <div class="team-card reveal" style="transition-delay:.15s"><div class="team-img" style="background-image:url('muhammad_shoaib.jpeg');background-position:top center"></div><div class="team-name">Muhammad Shoaib</div><div class="team-role">Head Chef</div></div>
+      <div class="team-card reveal" style="transition-delay:.3s"><div class="team-img" style="background-image:url('https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&q=80')"></div><div class="team-name">Nadia Saleem</div><div class="team-role">Pastry Chef</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<div class="page" id="page-contact">
+  <div class="page-hdr">
+    <span class="sec-label anim-fadeup d1">Say Hello</span>
+    <h1 class="anim-fadeup d2"><em>Contact</em> Us</h1>
+    <p class="anim-fadeup d3">We'd love to hear from you. Pop in, call us, or drop a message below.</p>
+  </div>
+  <div style="background:var(--cream-dark);padding:4rem 3rem">
+    <div class="contact-cards">
+      <div class="contact-card reveal">
+        <div class="contact-card-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h4>Find Us</h4>
+        <p>Malir, Karachi</p>
+        <a href="https://maps.google.com" target="_blank" style="color:var(--gold-dim);margin-top:.5rem;font-size:.78rem">Get Directions &rarr;</a>
+      </div>
+      <div class="contact-card reveal" style="transition-delay:.15s">
+        <div class="contact-card-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg></div>
+        <h4>Call Us</h4>
+        <a href="tel:03207169716">0320 716 9716</a>
+        <p style="margin-top:.3rem;font-size:.78rem">Tue &ndash; Sun, 8am &ndash; 10pm</p>
+      </div>
+      <div class="contact-card reveal" style="transition-delay:.3s">
+        <div class="contact-card-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <h4>Email Us</h4>
+        <a href="mailto:muhammadshoaib1566@gmail.com">muhammadshoaib1566@gmail.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form-grid">
+    <div class="reveal-l">
+      <span class="sec-label">Connect</span>
+      <h2 class="sec-title" style="font-size:2.1rem">We'd Love to <em>Hear from You</em></h2>
+      <div class="divider-leaf" style="max-width:200px"><div class="divider-leaf-icon">&#9749;</div></div>
+      <div style="margin-bottom:2rem">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--brown);margin-bottom:.6rem">Private Events &amp; Catering</h3>
+        <p style="font-size:.87rem;color:var(--text-muted);line-height:1.85">Host your birthday, engagement, or corporate gathering in our private event space. Up to 30 guests.</p>
+        <a href="mailto:muhammadshoaib1566@gmail.com" style="color:var(--gold-dim);font-size:.83rem;margin-top:.5rem;display:block">muhammadshoaib1566@gmail.com</a>
+      </div>
+      <div style="margin-bottom:2rem">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--brown);margin-bottom:.6rem">Coffee Workshops</h3>
+        <p style="font-size:.87rem;color:var(--text-muted);line-height:1.85">Monthly brewing workshops — learn pour-over, AeroPress, and espresso techniques from our head barista.</p>
+        <a href="mailto:workshops@sangat.com.pk" style="color:var(--gold-dim);font-size:.83rem;margin-top:.5rem;display:block">workshops@sangat.com.pk</a>
+      </div>
+      <div style="display:flex;gap:.7rem;margin-top:2rem"><a href="#" class="soc-link" style="border-color:var(--border-gold);color:var(--text-muted)">ig</a><a href="#" class="soc-link" style="border-color:var(--border-gold);color:var(--text-muted)">fb</a><a href="#" class="soc-link" style="border-color:var(--border-gold);color:var(--text-muted)">tw</a></div>
+    </div>
+    <div class="contact-form-box reveal-r">
+      <span class="sec-label">Message</span>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown);margin-bottom:1.5rem">Send Us a Note</h3>
+      <div id="contactForm" style="display:flex;flex-direction:column;gap:1.1rem">
+        <div class="fg"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+        <div class="fg"><label>Subject</label><select><option>General Enquiry</option><option>Private Event</option><option>Workshop Booking</option><option>Press &amp; Media</option><option>Feedback</option><option>Careers</option></select></div>
+        <div class="fg"><label>Message</label><textarea placeholder="How can we help you?" style="height:110px"></textarea></div>
+        <button class="btn-brown" onclick="submitContact()" style="align-self:flex-start">Send Message</button>
+      </div>
+      <div id="contactDone" style="display:none;text-align:center;padding:2.5rem 1rem;animation:scaleIn .4s ease both">
+        <div style="width:50px;height:50px;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem"><svg width="22" height="22" viewBox="0 0 24 24" style="stroke:var(--gold-dim);fill:none;stroke-width:1.8"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--brown);margin-bottom:.7rem">Message Sent</h3>
+        <p style="color:var(--text-muted);font-size:.86rem;line-height:1.8">Thank you! We will reply within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ RESERVATION ═══════════════ -->
+<div class="page" id="page-reservation">
+  <section class="booking" style="min-height:100vh;padding-top:9rem">
+    <div class="booking-inner">
+      <span class="sec-label anim-fadeup d1" style="text-align:center;display:block">Reserve Your Spot</span>
+      <h1 class="sec-title anim-fadeup d2" style="text-align:center;font-size:clamp(2.4rem,5.5vw,3.8rem)">Book a <em>Table</em></h1>
+      <p class="anim-fadeup d3" style="color:var(--text-muted);max-width:480px;margin:1rem auto;font-size:.88rem;line-height:1.85;text-align:center">Reserve up to 30 days in advance. For groups of 8 or more, please call us on 0320 716 9716.</p>
+      <div class="booking-card anim-fadeup d4" id="resForm">
+        <div class="bk-grid">
+          <div class="fg"><label>First Name</label><input type="text" placeholder="Ayesha"></div>
+          <div class="fg"><label>Last Name</label><input type="text" placeholder="Khan"></div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+          <div class="fg"><label>Phone</label><input type="tel" placeholder="+92 300 000 0000"></div>
+          <div class="fg"><label>Date</label><input type="date"></div>
+          <div class="fg"><label>Time</label><select><option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option></select></div>
+          <div class="fg"><label>Guests</label><select><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option><option>6 Guests</option><option>7 Guests</option></select></div>
+          <div class="fg"><label>Occasion</label><select><option>Casual Visit</option><option>Birthday</option><option>Anniversary</option><option>Business Meeting</option><option>Date</option><option>Family Brunch</option></select></div>
+          <div class="fg full"><label>Special Requests</label><textarea placeholder="Dietary requirements, allergies, high chair, window seat..."></textarea></div>
+          <div class="bk-submit"><button class="btn-brown" onclick="submitRes()" style="padding:1rem 4rem">Confirm Booking</button></div>
+        </div>
+      </div>
+      <div id="resDone" style="display:none;text-align:center;padding:4rem 2rem;animation:scaleIn .5s ease both">
+        <div style="width:60px;height:60px;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem"><svg width="26" height="26" viewBox="0 0 24 24" style="stroke:var(--gold-dim);fill:none;stroke-width:1.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--brown);margin-bottom:1rem">Table Reserved!</h2>
+        <p style="color:var(--text-muted);line-height:1.85">We look forward to welcoming you. A confirmation has been sent to your email. To modify, please contact <span style="color:var(--gold-dim)">muhammadshoaib1566@gmail.com</span></p>
+        <button class="btn-outline" style="margin-top:2.5rem" onclick="gp('home')">Back to Home</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ ORDER ═══════════════ -->
+<div class="page" id="page-order">
+  <div class="order-wrap">
+    <div style="text-align:center;margin-bottom:4rem">
+      <span class="sec-label anim-fadeup d1" style="display:block">Order &amp; Delivery</span>
+      <h1 class="sec-title anim-fadeup d2" style="font-size:clamp(2.4rem,5.5vw,3.8rem)">Order <em>Online</em></h1>
+      <p class="anim-fadeup d3" style="color:var(--text-muted);margin-top:.5rem;font-size:.88rem">Free delivery on orders over PKR 2,500. Estimated delivery 25&ndash;40 minutes.</p>
+    </div>
+    <div class="order-layout">
+      <div>
+        <input class="search-bar" type="text" placeholder="Search menu items..." id="orderSearch" oninput="filterOrdSearch()">
+        <div class="order-items" id="orderList"></div>
+      </div>
+      <div class="order-sum">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--brown);margin-bottom:1.5rem">Your Order</h3>
+        <div id="ordSumItems"><p style="color:var(--text-muted);font-size:.84rem;font-style:italic">Nothing added yet.</p></div>
+        <div id="ordSumTotal" style="display:none">
+          <div style="border-top:1px solid var(--border);margin-top:1.5rem;padding-top:1.5rem">
+            <div style="display:flex;justify-content:space-between;font-size:.83rem;color:var(--text-muted);margin-bottom:.5rem"><span>Subtotal</span><span id="oSub">PKR 0</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:.83rem;color:var(--text-muted);margin-bottom:.5rem"><span>Delivery</span><span>PKR 200</span></div>
+            <div style="display:flex;justify-content:space-between;font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--brown);margin-top:1rem"><span>Total</span><span id="oTot">PKR 200</span></div>
+          </div>
+          <button class="btn-brown" style="width:100%;margin-top:1.5rem" onclick="checkout()">Checkout &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PRIVACY ═══════════════ -->
+<div class="page" id="page-privacy">
+  <div class="page-hdr">
+    <span class="sec-label anim-fadeup d1">Legal</span>
+    <h1 class="anim-fadeup d2"><em>Privacy</em> Policy</h1>
+    <p class="anim-fadeup d3">How Sangat Café collects, uses, and protects your personal information.</p>
+  </div>
+  <div class="privacy-wrap">
+    <div style="display:inline-block;padding:.3rem .9rem;border:1px solid var(--border);font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2rem">Last Updated: January 15, 2026</div>
+    <p style="font-size:.78rem;color:var(--text-light);margin-bottom:3rem">This Privacy Policy applies to Sangat Café, Malir, Karachi, Pakistan.</p>
+    <div class="privacy-toc reveal"><h3>Contents</h3><ul>
+      <li><a href="#">Information We Collect</a></li>
+      <li><a href="#">How We Use Your Information</a></li>
+      <li><a href="#">Sharing &amp; Disclosure</a></li>
+      <li><a href="#">Cookies &amp; Tracking</a></li>
+      <li><a href="#">Data Retention</a></li>
+      <li><a href="#">Your Rights</a></li>
+      <li><a href="#">Data Security</a></li>
+      <li><a href="#">Contact &amp; Complaints</a></li>
+    </ul></div>
+    <div class="privacy-section reveal"><h2>1. Information We Collect</h2><p>We collect information you provide directly (booking forms, contact forms, newsletter sign-ups) and technical data collected automatically (IP address, browser type, pages visited via cookies).</p><ul><li><strong style="color:var(--text-mid)">Booking Data:</strong> name, email, phone, date, guest count, and any special requests.</li><li><strong style="color:var(--text-mid)">Order Data:</strong> items, delivery address, and payment details processed securely by our payment provider.</li><li><strong style="color:var(--text-mid)">Marketing Preferences:</strong> email address and consent status for our newsletter.</li></ul></div>
+    <div class="privacy-section reveal"><h2>2. How We Use Your Information</h2><p>We use your data to manage table reservations, process orders, respond to enquiries, send newsletters where consented, and improve our services. Our lawful bases are contractual necessity, legitimate interests, and consent.</p></div>
+    <div class="privacy-section reveal"><h2>3. Sharing &amp; Disclosure</h2><p>We do not sell or rent your data. We may share with trusted processors (payment, email delivery), delivery partners, and authorities where required by Pakistani law.</p></div>
+    <div class="privacy-section reveal"><h2>4. Cookies &amp; Tracking</h2><p>We use essential cookies for site function and analytics cookies to understand usage. You may manage these through your browser settings.</p></div>
+    <div class="privacy-section reveal"><h2>5. Data Retention</h2><p>Booking records: 3 years. Order history: 7 years (FBR requirements). Newsletter: until unsubscribe. Contact submissions: 2 years.</p></div>
+    <div class="privacy-section reveal"><h2>6. Your Rights</h2><p>You have the right to access, correct, or delete your personal data. Contact us at <span style="color:var(--gold-dim)">muhammadshoaib1566@gmail.com</span> and we will respond within 30 days.</p></div>
+    <div class="privacy-section reveal"><h2>7. Data Security</h2><p>We use SSL encryption, access controls, and regular security reviews to protect your data. If you suspect a breach, contact us immediately.</p></div>
+    <div class="privacy-section reveal"><h2>8. Contact &amp; Complaints</h2><p>Data queries: <a href="mailto:muhammadshoaib1566@gmail.com" style="color:var(--gold-dim);text-decoration:none">muhammadshoaib1566@gmail.com</a> &nbsp;&middot;&nbsp; 0320 716 9716 &nbsp;&middot;&nbsp; Malir, Karachi.</p></div>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<div class="chatbot">
+  <div class="chat-win" id="chatWin">
+    <div class="chat-win-hdr"><div class="chat-dot"></div><span class="chat-win-title">Sangat Concierge</span></div>
+    <div class="chat-msgs" id="chatMsgs"><div class="chat-msg bot">Assalam u Alaikum! Welcome to Sangat Café. How may I help you today?</div></div>
+    <div class="chat-input-row"><input class="chat-input" id="chatIn" placeholder="Ask us anything..." onkeydown="if(event.key==='Enter')sendChat()"><button class="chat-send" onclick="sendChat()">&rarr;</button></div>
+  </div>
+  <button class="chat-btn" onclick="toggleChat()" title="Chat with us"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+</div>
+
+<script>
+const items=[
+  {id:1,name:'Ethiopian Flat White',cat:'coffee',featured:true,price:550,desc:'Single-origin Ethiopian Yirgacheffe, silky steamed milk, delicate floral finish',img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80',tag:'Bestseller'},
+  {id:2,name:'Cold Brew Reserve',cat:'coffee',featured:true,price:620,desc:'18-hour cold-steeped Colombian beans over handcrafted cinnamon ice',img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80',tag:''},
+  {id:3,name:'Avocado Toast',cat:'food',featured:true,price:980,desc:'Sourdough, smashed avocado, poached egg, dukkah, micro herbs and chilli oil',img:'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500&q=80',tag:'Chef\'s Pick'},
+  {id:4,name:'Shakshuka Bowl',cat:'food',featured:false,price:1100,desc:'Spiced tomato sauce, two poached eggs, feta crumble, warm pita on the side',img:'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=500&q=80',tag:''},
+  {id:5,name:'Butter Croissant',cat:'desserts',featured:true,price:420,desc:'All-butter laminated pastry, baked fresh each morning until sold out',img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&q=80',tag:'Fresh Daily'},
+  {id:6,name:'Matcha Tiramisu',cat:'desserts',featured:false,price:750,desc:'Japanese ceremonial matcha, mascarpone, sponge fingers and cocoa dust',img:'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=500&q=80',tag:''},
+  {id:7,name:'Rose Lemonade',cat:'drinks',featured:true,price:480,desc:'Fresh pressed lemon, rose water, basil seeds and sparkling water',img:'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=500&q=80',tag:'Seasonal'},
+  {id:8,name:'Mango Lassi',cat:'drinks',featured:false,price:420,desc:'Alphonso mango, thick yoghurt, cardamom and a hint of saffron',img:'https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=500&q=80',tag:''},
+  {id:9,name:'Mushroom Bruschetta',cat:'food',featured:false,price:880,desc:'Wild mushroom, truffle oil, fresh thyme on toasted sourdough',img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80',tag:''},
+  {id:10,name:'Cortado',cat:'coffee',featured:false,price:490,desc:'Equal parts espresso and warm micro-foamed milk — bold and balanced',img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80',tag:''},
+  {id:11,name:'Biscoff Cheesecake',cat:'desserts',featured:false,price:820,desc:'Baked New York-style cheesecake with spiced Biscoff crust and caramel drizzle',img:'https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500&q=80',tag:''},
+  {id:12,name:'Iced Matcha Latte',cat:'drinks',featured:false,price:580,desc:'Ceremonial grade matcha whisked with oat milk and sweetened with agave',img:'https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?w=500&q=80',tag:''},
+  {id:13,name:'Brioche French Toast',cat:'food',featured:false,price:680,desc:'Thick-cut brioche, fresh berries, vanilla cream and warm maple syrup',img:'https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=500&q=80',tag:''},
+  {id:14,name:'Belgian Waffle',cat:'desserts',featured:true,price:750,desc:'Crispy Belgian waffle with seasonal berry compote, fresh cream and dark chocolate',img:'https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=500&q=80',tag:'Must Try'},
+  {id:15,name:'Creamy Truffle Fettuccine',cat:'food',featured:true,price:1350,desc:'Al dente fettuccine, black truffle shavings, parmesan cream and herb-infused butter',img:'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=500&q=80',tag:"Chef's Pick"},
+  {id:16,name:'Wagyu Signature Burger',cat:'food',featured:true,price:1200,desc:'Wagyu beef patty, aged cheddar, caramelised onion jam and house aioli on brioche',img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80',tag:'New'},
+  {id:17,name:'Garden Grain Bowl',cat:'food',featured:false,price:780,desc:'Roasted falafel, quinoa, fresh greens, tahini dressing and pickled vegetables',img:'https://images.unsplash.com/photo-1546793665-c74683f339c1?w=500&q=80',tag:'Vegan'},
+  {id:18,name:'Chai Spice Latte',cat:'coffee',featured:false,price:480,desc:'Masala chai concentrate, steamed oat milk, cinnamon and star anise',img:'https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=500&q=80',tag:''},
+  {id:19,name:'Eggs Benedict',cat:'food',featured:false,price:920,desc:'Poached eggs on toasted English muffin with smoked salmon and hollandaise sauce',img:'https://images.unsplash.com/photo-1608039755401-742074f0548d?w=500&q=80',tag:'Brunch'},
+  {id:20,name:'Mango Panna Cotta',cat:'desserts',featured:false,price:680,desc:'Silky vanilla panna cotta with fresh Alphonso mango coulis and coconut crumble',img:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80',tag:''}
+];
+let cart={},chatOpen=false;
+function pkr(n){return'PKR '+n.toLocaleString('en-PK');}
+function rCards(arr,gid){
+  const g=document.getElementById(gid);
+  if(!arr.length){g.innerHTML='<p style="color:var(--text-muted);grid-column:span 3;text-align:center;padding:3rem;font-style:italic">Nothing found.</p>';return;}
+  g.innerHTML=arr.map((it,i)=>`
+    <div class="menu-card" style="animation:fadeUp .45s cubic-bezier(.4,0,.2,1) ${i*.07}s both">
+      <div class="menu-card-img-wrap">
+        ${it.tag?`<div class="menu-card-tag">${it.tag}</div>`:''}
+        <img class="menu-card-img" src="${it.img}" alt="${it.name}" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">${it.name}</div>
+        <div class="menu-card-desc">${it.desc}</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">${pkr(it.price)}</div>
+          <button class="menu-add" onclick="addCart(${it.id},event)">+ Add</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function rOrderItems(arr){
+  document.getElementById('orderList').innerHTML=arr.map((it,i)=>`
+    <div class="order-item" style="animation:fadeUp .4s ease ${i*.05}s both">
+      <img class="order-item-img" src="${it.img}" alt="${it.name}" loading="lazy">
+      <div style="flex:1"><div class="order-item-name">${it.name}</div><div class="order-item-desc">${it.desc}</div></div>
+      <div class="order-item-price">${pkr(it.price)}</div>
+      <button class="menu-add" style="flex-shrink:0" onclick="addCart(${it.id},event)">Add</button>
+    </div>`).join('');
+}
+function fm(cat,btn){
+  document.querySelectorAll('#homeTabs .menu-tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');
+  rCards(cat==='featured'?items.filter(i=>i.featured):items.filter(i=>i.cat===cat),'homeGrid');
+}
+function fmp(cat,btn){
+  document.querySelectorAll('#menuPageTabs .menu-tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');
+  rCards(cat==='all'?items:items.filter(i=>i.cat===cat),'fullMenuGrid');
+}
+function fmSearch(){
+  const q=document.getElementById('menuSearch').value.toLowerCase();
+  rCards(items.filter(i=>i.name.toLowerCase().includes(q)||i.desc.toLowerCase().includes(q)),'fullMenuGrid');
+}
+function filterOrdSearch(){
+  const q=document.getElementById('orderSearch').value.toLowerCase();
+  rOrderItems(items.filter(i=>i.name.toLowerCase().includes(q)||i.desc.toLowerCase().includes(q)));
+}
+function addCart(id,e){
+  cart[id]=(cart[id]||0)+1;updCart();
+  const b=e.target,o=b.textContent;
+  b.textContent='Added';b.style.background='var(--brown)';b.style.color='var(--cream)';
+  setTimeout(()=>{b.textContent=o;b.style.background='';b.style.color='';},1400);
+  const badge=document.getElementById('cBadge');badge.style.transform='scale(1.5)';setTimeout(()=>badge.style.transform='',300);
+}
+function updCart(){
+  const total=Object.entries(cart).reduce((s,[id,q])=>s+items.find(i=>i.id==id).price*q,0);
+  const count=Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cBadge').textContent=count;
+  const body=document.getElementById('cartBody'),foot=document.getElementById('cartFoot');
+  if(!count){body.innerHTML='<div class="cart-empty">Your cart is empty.<br>Add something delicious.</div>';foot.style.display='none';return;}
+  body.innerHTML=Object.entries(cart).filter(([,q])=>q>0).map(([id,qty])=>{
+    const it=items.find(i=>i.id==id);
+    return`<div class="cart-item"><div style="flex:1"><div class="cart-item-name">${it.name}</div><div class="cart-item-price">${pkr(it.price)} each</div><div class="cart-item-qty"><button class="qty-btn" onclick="chQty(${id},-1)">&minus;</button><span class="qty-num">${qty}</span><button class="qty-btn" onclick="chQty(${id},1)">+</button></div></div><div style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold-dim);align-self:center">${pkr(it.price*qty)}</div></div>`;
+  }).join('');
+  document.getElementById('cartTotalVal').textContent=pkr(total);foot.style.display='block';
+  const si=document.getElementById('ordSumItems'),st=document.getElementById('ordSumTotal');
+  if(si){
+    si.innerHTML=Object.entries(cart).filter(([,q])=>q>0).map(([id,qty])=>{const it=items.find(i=>i.id==id);return`<div style="display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px solid var(--border);font-size:.82rem"><span>${it.name} x${qty}</span><span style="color:var(--gold-dim)">${pkr(it.price*qty)}</span></div>`;}).join('');
+    document.getElementById('oSub').textContent=pkr(total);document.getElementById('oTot').textContent=pkr(total+200);st.style.display='block';
+  }
+}
+function chQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updCart();}
+function toggleCart(){const s=document.getElementById('cartSidebar'),o=document.getElementById('cartOv');s.classList.toggle('open');o.style.display=s.classList.contains('open')?'block':'none';}
+function checkout(){const c=Object.values(cart).reduce((a,b)=>a+b,0);if(!c){alert('Please add items first.');return;}toggleCart();alert('JazzCash / EasyPaisa / Stripe integrates here.\nTotal: '+pkr(Object.entries(cart).reduce((s,[id,q])=>s+items.find(i=>i.id==id).price*q,0)));}
+function gp(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  const pg=document.getElementById('page-'+p);
+  if(pg){pg.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+  if(p==='menu')rCards(items,'fullMenuGrid');
+  if(p==='order')rOrderItems(items);
+  setTimeout(ir,120);
+}
+function toggleMob(){const m=document.getElementById('mobMenu');m.style.display=m.style.display==='flex'?'none':'flex';}
+const botR={
+  reservation:"You can book a table on our Reservations page or call +92 21 3500 0000.",
+  menu:"Today's highlights: Ethiopian Flat White (PKR 550), Avocado Toast (PKR 980), and Butter Croissant (PKR 420).",
+  hours:"We're open Tue–Sun from 8am. Closed Monday. Fri & Sat we stay open until midnight.",
+  price:"All prices are in Pakistani Rupees (PKR). Delivery fee is PKR 200, free on orders over PKR 2,500.",
+  delivery:"Free delivery on orders over PKR 2,500. Estimated 25–40 minutes within DHA.",
+  coffee:"We use single-origin Arabica beans from Ethiopia, Colombia, and Sumatra — all ethically sourced.",
+  wifi:"Yes! We have fast complimentary Wi-Fi for all guests. Ask any team member for the password.",
+  parking:"Free parking is available in the adjacent lane and the Zamzama commercial lot.",
+  default:"Thank you! For immediate help call 0320 716 9716 or email muhammadshoaib1566@gmail.com."
+};
+function toggleChat(){chatOpen=!chatOpen;document.getElementById('chatWin').classList.toggle('open',chatOpen);if(chatOpen)document.getElementById('chatIn').focus();}
+function sendChat(){
+  const inp=document.getElementById('chatIn'),msg=inp.value.trim();if(!msg)return;
+  const m=document.getElementById('chatMsgs');
+  m.innerHTML+=`<div class="chat-msg user">${msg}</div>`;inp.value='';m.scrollTop=m.scrollHeight;
+  setTimeout(()=>{const k=Object.keys(botR).find(k=>msg.toLowerCase().includes(k))||'default';m.innerHTML+=`<div class="chat-msg bot">${botR[k]}</div>`;m.scrollTop=m.scrollHeight;},700);
+}
+function submitRes(){document.getElementById('resForm').style.display='none';document.getElementById('resDone').style.display='block';}
+function submitContact(){document.getElementById('contactForm').style.display='none';document.getElementById('contactDone').style.display='block';}
+function ir(){
+  const obs=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});},{threshold:.1});
+  document.querySelectorAll('.reveal:not(.vis),.reveal-l:not(.vis),.reveal-r:not(.vis)').forEach(el=>obs.observe(el));
+}
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sc',window.scrollY>50));
+rCards(items.filter(i=>i.featured),'homeGrid');
+setTimeout(ir,200);
+</script>
+</body>
+</html>
